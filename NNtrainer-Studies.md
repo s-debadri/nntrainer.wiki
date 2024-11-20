@@ -1,1 +1,2 @@
 - [Shared Memory PoC](https://github.com/s-debadri/nntrainer/wiki/PoC-on-shared-memory-between-CPU-and-GPU-using-OpenCL)
+- [Host-device data synchronization](https://github.com/s-debadri/nntrainer/wiki/Host-memory-update-and-synchronization)
