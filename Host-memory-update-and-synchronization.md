@@ -73,8 +73,7 @@ void test_cl(float *matAdata, unsigned int dim1) {
     // to avoid cache inconsistency
     matAdata = (float *)(inputA.MapBuffer(cl_context_ref.command_queue_inst_, 0,
                                           dim1_size, false));
-    result = cl_context_ref.command_queue_inst_.DispatchCommand(
-      test_kernel_ptr, work_groups_count, work_group_size);
+    result = inputA.UnMapBuffer(cl_context_ref.command_queue_inst_, matAdata);
     if (!result) {
       break;
     }
