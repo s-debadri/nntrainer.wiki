@@ -25,14 +25,9 @@ void test_cl(float *matAdata, unsigned int dim1) {
 
     size_t dim1_size = sizeof(float) * dim1;
 
+    // create buffer using shared memory
     opencl::Buffer inputA(cl_context_ref.context_inst_,
                           dim1_size, false, matAdata);
-
-
-    result = inputA.WriteData(cl_context_ref.command_queue_inst_, matAdata);
-    if (!result) {
-      break;
-    }
 
     result = test_kernel_ptr->SetKernelArguments(0, &inputA, sizeof(cl_mem));
     if (!result) {
